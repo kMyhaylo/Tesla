@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0A0C10" />
+<title data-i18n="meta.title">TeslaService · Прошивка ключів, FSD, діагностика</title>
+<meta name="description" data-i18n="meta.desc" content="Професійний сервіс виключно для Tesla: прошивка нових ключів, активація FSD, діагностика, заміна Tegra на Intel та інше. Луцьк, Ковель, Рівне." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ambient background -->
+<div class="bg-fx" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow--red"></div>
+  <div class="bg-glow bg-glow--ice"></div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="top">
+  <div class="container header__inner">
+    <a href="#top" class="brand" aria-label="Tesla Service">
+      <span class="brand__bolt" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">TeslaService</span>
+        <span class="brand__sub" data-i18n="brand.sub">Tesla Service · UA</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#keys" class="nav__link" data-i18n="nav.keys">Ключі</a>
+      <a href="#fsd" class="nav__link" data-i18n="nav.fsd">FSD</a>
+      <a href="#services" class="nav__link" data-i18n="nav.services">Послуги</a>
+      <a href="#why" class="nav__link" data-i18n="nav.why">Чому ми</a>
+      <a href="#contact" class="nav__link" data-i18n="nav.contact">Контакти</a>
+    </nav>
+
+    <div class="header__actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button class="lang__btn is-active" data-lang="uk" type="button">UA</button>
+        <span class="lang__sep">/</span>
+        <button class="lang__btn" data-lang="en" type="button">EN</button>
+      </div>
+      <a href="#contact" class="btn btn--primary btn--sm header__cta" data-i18n="nav.cta">Зв'язатися</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__content reveal">
+      <span class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="hero.eyebrow">Сервіс виключно для Tesla</span></span>
+      <h1 class="hero__title" data-i18n-html="hero.title">Прошивка ключів, активація <span class="accent">FSD</span> та діагностика для будь-якої Tesla</h1>
+
+      <!-- ВИПРАВЛЕНО: Забрали "вся Україна" та "дистанційно" -->
+      <p class="hero__sub" data-i18n="hero.sub">Програмні та апаратні рішення від спеціалістів, які працюють тільки з Tesla. Луцьк, Ковель, Рівне.</p>
+
+      <div class="hero__cta">
+        <a href="#contact" class="btn btn--primary" data-i18n="hero.cta1">Замовити послугу</a>
+        <a href="#keys" class="btn btn--ghost" data-i18n="hero.cta2">Переглянути ціни</a>
+      </div>
+
+      <ul class="hero__chips">
+        <!-- Залишив чіп дистанційно, якщо він потрібен як перевага, або можете його видалити -->
+        <li class="chip"><span class="chip__dot"></span><span data-i18n="hero.chip1">Можливо дистанційно</span></li>
+        <li class="chip"><span class="chip__dot"></span><span data-i18n="hero.chip2">Оригінальне обладнання</span></li>
+        <li class="chip"><span class="chip__dot"></span><span data-i18n="hero.chip3">Луцьк · Ковель · Рівне</span></li>
+      </ul>
+    </div>
+
+    <!-- telemetry panel -->
+    <aside class="telemetry reveal" aria-hidden="true">
+      <div class="telemetry__head">
+        <span class="telemetry__title" data-i18n="hero.panelTitle">СУМІСНІСТЬ</span>
+        <span class="telemetry__live"><span class="dot"></span>ONLINE</span>
+      </div>
+      <div class="telemetry__line"><span class="voltline"></span></div>
+      <ul class="telemetry__models">
+        <li><span class="m">Model 3</span><span class="ok">✓</span></li>
+        <li><span class="m">Model Y</span><span class="ok">✓</span></li>
+        <li><span class="m">Model S</span><span class="ok">✓</span></li>
+        <li><span class="m">Model X</span><span class="ok">✓</span></li>
+      </ul>
+      <div class="telemetry__readout">
+        <div class="ro">
+          <span class="ro__lbl" data-i18n="hero.roKeys">Ключі / картки</span>
+          <span class="ro__val">$150+</span>
+        </div>
+        <div class="ro">
+          <span class="ro__lbl">FSD</span>
+          <span class="ro__val ro__val--ice" data-i18n="hero.roFsd">активація</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="hero__marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>KEY PROGRAMMING</span><span class="dotsep">•</span>
+      <span>FSD ACTIVATION</span><span class="dotsep">•</span>
+      <span>BATTERY DIAGNOSTICS</span><span class="dotsep">•</span>
+      <span>TEGRA → INTEL</span><span class="dotsep">•</span>
+      <span>SRS / RCM</span><span class="dotsep">•</span>
+      <span>TOOLBOX</span><span class="dotsep">•</span>
+      <span>KEY PROGRAMMING</span><span class="dotsep">•</span>
+      <span>FSD ACTIVATION</span><span class="dotsep">•</span>
+      <span>BATTERY DIAGNOSTICS</span><span class="dotsep">•</span>
+      <span>TEGRA → INTEL</span><span class="dotsep">•</span>
+      <span>SRS / RCM</span><span class="dotsep">•</span>
+      <span>TOOLBOX</span><span class="dotsep">•</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KEYS / PRICING ===== -->
+<section class="section" id="keys">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="keys.eyebrow">Прошивка ключів</span></span>
+      <h2 class="section__title" data-i18n="keys.title">Нові ключі — картки або брелки — на всі Tesla</h2>
+      <p class="section__lead" data-i18n="keys.lead">Прошиваємо нові ключі для будь-якої моделі. Для Model 3 та Model Y можливо виконати дистанційно.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card price-card reveal">
+        <header class="price-card__top">
+          <span class="price-card__model">Model 3 / Y</span>
+          <span class="badge badge--ice" data-i18n="keys.remote">Можливо дистанційно</span>
+        </header>
+        <div class="price-card__price">
+          <span class="price-card__from" data-i18n="keys.from">від</span>
+          <span class="price-card__num">$150</span>
+        </div>
+        <p class="price-card__desc" data-i18n="keys.d1">Прошивка нових карток або брелків. Швидко, з гарантією роботи.</p>
+        <a href="#contact" class="card__cta" data-i18n="keys.order">Замовити →</a>
+      </article>
+
+      <article class="card price-card price-card--featured reveal">
+        <header class="price-card__top">
+          <span class="price-card__model">Model S</span>
+          <span class="badge" data-i18n="keys.popular">Популярне</span>
+        </header>
+        <div class="price-card__price">
+          <span class="price-card__num">$250</span>
+        </div>
+        <p class="price-card__desc" data-i18n="keys.d2">Прошивка ключів для Model S будь-якого року з повним налаштуванням.</p>
+        <a href="#contact" class="card__cta" data-i18n="keys.order">Замовити →</a>
+      </article>
+
+      <article class="card price-card reveal">
+        <header class="price-card__top">
+          <span class="price-card__model">Model X</span>
+        </header>
+        <div class="price-card__price">
+          <span class="price-card__num">$450</span>
+        </div>
+        <p class="price-card__desc" data-i18n="keys.d3">Прошивка ключів для Model X. Працюємо з усіма комплектаціями.</p>
+        <a href="#contact" class="card__cta" data-i18n="keys.order">Замовити →</a>
+      </article>
+    </div>
+
+    <p class="keys__note reveal">
+      <span class="keys__note-ic">⚡</span>
+      <span data-i18n="keys.note">Також встановлюємо кастомні картки доступу для зручного користування авто.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ===== FSD SHOWCASE ===== -->
+<section class="section fsd" id="fsd">
+  <div class="container fsd__inner reveal">
+    <div class="fsd__copy">
+      <span class="eyebrow eyebrow--red"><span class="eyebrow__dot"></span><span data-i18n="fsd.eyebrow">Увага — флагманська послуга</span></span>
+      <h2 class="fsd__title" data-i18n-html="fsd.title">Машина буде їздити <span class="accent">сама</span> — як у США</h2>
+      <p class="fsd__lead" data-i18n="fsd.lead">Встановлюємо кастомні картки та активуємо функцію Full Self-Driving. Ваша Tesla отримує повний автопілот так само, як на американському ринку.</p>
+
+      <ul class="fsd__list">
+        <li><span class="tick">✓</span><span data-i18n="fsd.li1">Активація FSD на сумісних моделях</span></li>
+        <li><span class="tick">✓</span><span data-i18n="fsd.li2">Встановлення кастомних карток доступу</span></li>
+        <li><span class="tick">✓</span><span data-i18n="fsd.li3">Налаштування під європейські умови</span></li>
+      </ul>
+
+      <div class="fsd__cities">
+        <span class="fsd__cities-lbl" data-i18n="fsd.citiesLbl">Працюємо у містах:</span>
+        <span class="fsd__city">Луцьк</span>
+        <span class="fsd__city">Ковель</span>
+        <span class="fsd__city">Рівне</span>
+      </div>
+
+      <a href="#contact" class="btn btn--primary" data-i18n="fsd.cta">Дізнатись про активацію</a>
+    </div>
+
+    <div class="fsd__visual" aria-hidden="true">
+      <div class="hud">
+        <div class="hud__top">
+          <span class="hud__tag" data-i18n="fsd.hudTag">AUTOPILOT</span>
+          <span class="hud__status"><span class="dot"></span><span data-i18n="fsd.hudStatus">FSD ACTIVE</span></span>
+        </div>
+        <div class="hud__road">
+          <div class="road">
+            <span class="road__car"></span>
+            <span class="road__lane road__lane--l"></span>
+            <span class="road__lane road__lane--r"></span>
+            <span class="road__dash"></span>
+          </div>
+        </div>
+        <div class="hud__metrics">
+          <div class="metric"><span class="metric__v">120</span><span class="metric__l">km/h</span></div>
+          <div class="metric"><span class="metric__v metric__v--ice">100%</span><span class="metric__l" data-i18n="fsd.metricAuto">auto</span></div>
+          <div class="metric"><span class="metric__v">8</span><span class="metric__l" data-i18n="fsd.metricCams">cameras</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES GRID ===== -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="srv.eyebrow">Повний спектр</span></span>
+      <h2 class="section__title" data-i18n="srv.title">Багато інших послуг для вашої Tesla</h2>
+      <p class="section__lead" data-i18n="srv.lead">Від діагностики батареї до заміни блоків та відновлення сертифікатів. Багато з цього — дистанційно.</p>
+    </div>
+
+    <div class="srv-grid">
+      <article class="card srv reveal">
+        <span class="srv__ic">🔋</span>
+        <h3 class="srv__t" data-i18n="srv.s1t">Діагностика</h3>
+        <p class="srv__d" data-i18n="srv.s1d">Виїзна діагностика, оцінка стану батареї та розбалансу, читання й пояснення помилок.</p>
+      </article>
+
+      <article class="card srv reveal">
+        <span class="srv__ic">📟</span>
+        <h3 class="srv__t" data-i18n="srv.s2t">Редагування пробігу</h3>
+        <p class="srv__d" data-i18n="srv.s2d">Коригування показників пробігу з акуратним записом у блоки авто.</p>
+      </article>
+
+      <article class="card srv reveal">
+        <span class="srv__ic">📶</span>
+        <h3 class="srv__t" data-i18n="srv.s3t">Встановлення SIM</h3>
+        <p class="srv__d" data-i18n="srv.s3d">Встановлення SIM-картки та прив'язка для стабільного зв'язку й оновлень.</p>
+      </article>
+
+      <article class="card srv reveal">
+        <span class="srv__ic">🛡️</span>
+        <h3 class="srv__t" data-i18n="srv.s4t">Чистка блоку безпеки</h3>
+        <p class="srv__d" data-i18n="srv.s4d">Очищення блоків SRS / RCM / RCM2 після спрацювання чи помилок.</p>
+      </article>
+
+      <article class="card srv reveal">
+        <span class="srv__ic">🟡</span>
+        <h3 class="srv__t" data-i18n="srv.s5t">Підшивка ліхтарів</h3>
+        <p class="srv__d" data-i18n="srv.s5d">Підшивка жовтих ліхтарів під стандарти EU / Global.</p>
+      </article>
+
+      <article class="card srv reveal">
+        <span class="srv__ic">⚙️</span>
+        <h3 class="srv__t" data-i18n="srv.s6t">Заміна Tegra на Intel</h3>
+        <p class="srv__d" data-i18n="srv.s6d">Апгрейд медіаблока — заміна Tegra на Intel для швидшої роботи системи.</p>
+      </article>
+
+      <article class="card srv reveal">
+        <span class="srv__ic">📜</span>
+        <h3 class="srv__t" data-i18n="srv.s7t">Відновлення сертифікатів</h3>
+        <p class="srv__d" data-i18n="srv.s7d">Відновлення сертифікатів авто — у багатьох випадках дистанційно.</p>
+      </article>
+
+      <article class="card srv reveal">
+        <span class="srv__ic">🚫</span>
+        <h3 class="srv__t" data-i18n="srv.s8t">Помилка 403 / оновлення</h3>
+        <p class="srv__d" data-i18n="srv.s8d">Вирішуємо проблему, коли не приходять оновлення або з'являється помилка 403.</p>
+      </article>
+
+      <article class="card srv reveal">
+        <span class="srv__ic">🔍</span>
+        <h3 class="srv__t" data-i18n="srv.s9t">Читання помилок ToolBox</h3>
+        <p class="srv__d" data-i18n="srv.s9d">Діагностика та читання помилок через Tesla ToolBox з поясненням результату.</p>
+      </article>
+
+      <article class="card srv srv--more reveal">
+        <span class="srv__ic">✨</span>
+        <h3 class="srv__t" data-i18n="srv.moreT">Та багато іншого</h3>
+        <p class="srv__d" data-i18n="srv.moreD">Не знайшли потрібне? Напишіть — підкажемо рішення для вашої Tesla.</p>
+        <a href="#contact" class="card__cta" data-i18n="srv.moreCta">Запитати →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section class="section why" id="why">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="why.eyebrow">Чому обирають нас</span></span>
+      <h2 class="section__title" data-i18n="why.title">Спеціалісти, що працюють лише з Tesla</h2>
+    </div>
+
+    <div class="why-grid">
+      <div class="why__item reveal">
+        <span class="why__num">01</span>
+        <h3 class="why__t" data-i18n="why.t1">Тільки Tesla</h3>
+        <p class="why__d" data-i18n="why.d1">Ми не розпорошуємось. Глибока спеціалізація на всіх моделях Tesla.</p>
+      </div>
+      <div class="why__item reveal">
+        <span class="why__num">02</span>
+        <h3 class="why__t" data-i18n="why.t2">Дистанційно</h3>
+        <p class="why__d" data-i18n="why.d2">Багато послуг виконуємо віддалено — без візиту до сервісу.</p>
+      </div>
+      <div class="why__item reveal">
+        <span class="why__num">03</span>
+        <h3 class="why__t" data-i18n="why.t3">Прозорі ціни</h3>
+        <p class="why__d" data-i18n="why.d3">Фіксована вартість за більшістю послуг. Без прихованих доплат.</p>
+      </div>
+      <div class="why__item reveal">
+        <span class="why__num">04</span>
+        <h3 class="why__t" data-i18n="why.t4">Результат</h3>
+        <p class="why__d" data-i18n="why.d4">Беремось за складні задачі: 403, сертифікати, заміна блоків.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT / CTA ===== -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="contact__card reveal">
+      <div class="contact__bolt" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="currentColor"/></svg>
+      </div>
+      <h2 class="contact__title" data-i18n="contact.title">Готові допомогти вашій Tesla</h2>
+      <p class="contact__lead" data-i18n="contact.lead">Напишіть нам у месенджери або зателефонуйте — підберемо рішення та озвучимо вартість.</p>
+
+      <div class="contact__actions" style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
+        <a href="https://t.me/+380636415402" class="btn btn--primary" target="_blank" rel="noopener">
+          <span class="btn__ic">✈</span><span data-i18n="contact.tg">Telegram</span>
+        </a>
+        <a href="viber://chat?number=%2B380636415402" class="btn btn--primary" target="_blank" rel="noopener">
+          <span class="btn__ic">💬</span><span data-i18n="contact.viber">Viber</span>
+        </a>
+        <a href="tel:+380636415402" class="btn btn--ghost">
+          <span class="btn__ic">☎</span><span data-i18n="contact.call">+38 (063) 641 54 02</span>
+        </a>
+      </div>
+
+      <p class="contact__note" data-i18n="contact.note">Луцьк · Ковель · Рівне</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="brand__bolt" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand__name">TeslaService</span>
+    </div>
+    <p class="footer__tag" data-i18n="footer.tag">Сервіс виключно для Tesla</p>
+    <nav class="footer__nav">
+      <a href="#keys" data-i18n="nav.keys">Ключі</a>
+      <a href="#fsd" data-i18n="nav.fsd">FSD</a>
+      <a href="#services" data-i18n="nav.services">Послуги</a>
+      <a href="#contact" data-i18n="nav.contact">Контакти</a>
+    </nav>
+    <p class="footer__copy">© <span id="year"></span> TeslaService. <span data-i18n="footer.rights">Усі права захищено.</span></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
